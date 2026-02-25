@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1등 당첨되는 로또추첨기</title>
+    <title>1등 당첨되는 로또추첨기 | 행운의 분석 센터</title>
+    <meta name="description" content="과학적인 알고리즘과 행운의 기운을 결합한 1등 당첨 로또추첨기입니다. 로또 번호 분석 팁과 당첨 확률을 높이는 가이드를 확인하세요.">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,32 +12,79 @@
     <div class="bg-orb orb-b"></div>
     <div class="bg-orb orb-c"></div>
 
-    <main class="page">
-        <header class="hero">
-            <p class="tag">LUCKY DRAW STATION</p>
-            <h1>1등 당첨되는 로또추첨기</h1>
-            <p class="subtitle">반짝이는 추천 세트로 오늘의 운을 테스트하세요.</p>
-        </header>
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="#" class="logo">LottoLuck</a>
+            <ul class="nav-menu">
+                <li><a href="#home">추첨기</a></li>
+                <li><a href="#analysis">번호분석</a></li>
+                <li><a href="#tips">당첨꿀팁</a></li>
+                <li><a href="#contact">제휴문의</a></li>
+            </ul>
+        </div>
+    </nav>
 
-        <section class="panel">
-            <div class="controls">
-                <div class="control">
-                    <label for="set-count">추천 세트</label>
-                    <div class="range-row">
-                        <input id="set-count" type="range" min="5" max="10" value="5" step="1">
-                        <span id="set-count-value">5</span>
+    <main class="page">
+        <!-- 홈 섹션: 추첨기 -->
+        <section id="home" class="section-active">
+            <header class="hero">
+                <p class="tag">LUCKY DRAW STATION</p>
+                <h1>1등 당첨되는 로또추첨기</h1>
+                <p class="subtitle">반짝이는 추천 세트로 오늘의 운을 테스트하세요.</p>
+            </header>
+
+            <section class="panel">
+                <div class="controls">
+                    <div class="control">
+                        <label for="set-count">추천 세트</label>
+                        <div class="range-row">
+                            <input id="set-count" type="range" min="5" max="10" value="5" step="1">
+                            <span id="set-count-value">5</span>
+                        </div>
+                    </div>
+                    <div class="button-row">
+                        <button id="theme-toggle" class="ghost-button">화이트 모드</button>
+                        <button id="generate-button">새 번호 받기</button>
                     </div>
                 </div>
-                <div class="button-row">
-                    <button id="theme-toggle" class="ghost-button">화이트 모드</button>
-                    <button id="generate-button">새 번호 받기</button>
-                </div>
-            </div>
-
-            <div class="results" id="results"></div>
+                <div class="results" id="results"></div>
+            </section>
         </section>
 
-        <section class="panel contact-section">
+        <!-- 분석 섹션: 정보성 콘텐츠 (SEO 및 가치 증명) -->
+        <section id="analysis" class="content-section panel">
+            <header class="section-header">
+                <h2>📊 로또 번호 과학적 분석</h2>
+                <p>단순한 무작위 추출을 넘어선 통계적 접근</p>
+            </header>
+            <div class="article-grid">
+                <article class="info-card">
+                    <h3>빈도수 기반 추첨</h3>
+                    <p>과거 당첨 번호 데이터를 기반으로 가장 많이 출현한 '핫 넘버'와 출현 빈도가 낮은 '콜드 넘버'를 조합하는 전략을 소개합니다.</p>
+                </article>
+                <article class="info-card">
+                    <h3>홀짝 비율의 조화</h3>
+                    <p>역대 당첨 번호 중 가장 높은 비중을 차지하는 홀수와 짝수의 비율(3:3 또는 4:2)을 적용하여 균형 잡힌 번호를 생성하세요.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 팁 섹션: 사용자 가치 제공 -->
+        <section id="tips" class="content-section panel">
+            <header class="section-header">
+                <h2>💡 1등 당첨을 위한 5가지 팁</h2>
+            </header>
+            <ul class="tip-list">
+                <li><strong>연속 번호 피하기:</strong> 1, 2, 3처럼 3개 이상의 연속된 번호는 확률상 매우 희박합니다.</li>
+                <li><strong>이전 회차 제외:</strong> 바로 직전 회차의 번호가 그대로 나올 확률은 극히 낮습니다.</li>
+                <li><strong>총합의 범위:</strong> 6개 번호의 총합이 100~170 사이에 위치할 때 당첨 확률이 통계적으로 높습니다.</li>
+                <li><strong>패턴의 다양성:</strong> 가로/세로 한 줄로만 찍는 단순 패턴은 피하는 것이 좋습니다.</li>
+                <li><strong>꾸준함의 힘:</strong> 로또는 확률 게임입니다. 무리하지 않는 선에서 즐겁게 지속하는 것이 중요합니다.</li>
+            </ul>
+        </section>
+
+        <!-- 문의 섹션 -->
+        <section id="contact" class="panel contact-section">
             <header class="section-header">
                 <h2>🤝 제휴 및 비즈니스 문의</h2>
                 <p>1등의 행운을 함께 나눌 파트너를 찾습니다.</p>
@@ -47,10 +95,6 @@
                     <input type="email" id="email" name="email" placeholder="example@email.com" required>
                 </div>
                 <div class="form-group">
-                    <label for="subject">문의 제목</label>
-                    <input type="text" id="subject" name="subject" placeholder="제휴 제안 건" required>
-                </div>
-                <div class="form-group">
                     <label for="message">문의 내용</label>
                     <textarea id="message" name="message" rows="4" placeholder="상세한 내용을 입력해주세요." required></textarea>
                 </div>
@@ -58,30 +102,32 @@
             </form>
         </section>
 
+        <!-- 법적 필수 페이지 영역 -->
+        <section class="panel legal-section">
+            <div class="legal-links">
+                <a href="#privacy">개인정보처리방침</a>
+                <a href="#terms">이용약관</a>
+            </div>
+            <div id="privacy" class="legal-content">
+                <h3>개인정보처리방침</h3>
+                <p>본 사이트는 사용자의 개인정보를 수집하거나 저장하지 않습니다. 다만, 구글 애드센스와 같은 타사 광고 서비스를 통해 쿠키가 사용될 수 있습니다.</p>
+            </div>
+        </section>
+
         <section class="panel comment-section">
             <div id="disqus_thread"></div>
             <script>
-                /**
-                *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-                *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-                /*
-                var disqus_config = function () {
-                this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-                this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-                };
-                */
-                (function() { // DON'T EDIT BELOW THIS LINE
+                (function() {
                 var d = document, s = d.createElement('script');
                 s.src = 'https://fatepet-test1.disqus.com/embed.js';
                 s.setAttribute('data-timestamp', +new Date());
                 (d.head || d.body).appendChild(s);
                 })();
             </script>
-            <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
         </section>
 
         <footer class="footnote">
-            <span>각 세트는 1~45에서 중복 없이 6개 번호와 1개 보너스 번호를 추첨합니다.</span>
+            <span>&copy; 2026 LottoLuck. All Rights Reserved. 각 세트는 1~45에서 6+1 보너스 번호를 추첨합니다.</span>
         </footer>
     </main>
 
