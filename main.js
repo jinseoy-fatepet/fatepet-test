@@ -3,6 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const generateButton = document.getElementById('generate-button');
     const setCountInput = document.getElementById('set-count');
     const setCountValue = document.getElementById('set-count-value');
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeStorageKey = 'lotto-theme';
 
     const numberColor = (num) => {
         if (num <= 10) return '#ffd54f';
@@ -61,7 +63,21 @@ document.addEventListener('DOMContentLoaded', () => {
         setCountValue.textContent = setCountInput.value;
     });
 
+    const applyTheme = (theme) => {
+        document.body.dataset.theme = theme;
+        themeToggle.textContent = theme === 'light' ? '다크 모드' : '화이트 모드';
+        localStorage.setItem(themeStorageKey, theme);
+    };
+
+    themeToggle.addEventListener('click', () => {
+        const nextTheme = document.body.dataset.theme === 'light' ? 'dark' : 'light';
+        applyTheme(nextTheme);
+    });
+
     generateButton.addEventListener('click', generateSets);
+
+    const storedTheme = localStorage.getItem(themeStorageKey);
+    applyTheme(storedTheme === 'light' ? 'light' : 'dark');
 
     generateSets();
 });
