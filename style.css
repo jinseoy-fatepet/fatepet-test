@@ -261,7 +261,8 @@ body[data-theme='light'] .ghost-button {
     }
 }
 
-.contact-section {
+.contact-section,
+.comment-section {
     margin-top: 2rem;
 }
 
