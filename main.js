@@ -16,13 +16,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const pickNumbers = () => {
         const numbers = new Set();
-        while (numbers.size < 6) {
+        while (numbers.size < 7) {
             numbers.add(Math.floor(Math.random() * 45) + 1);
         }
-        return Array.from(numbers).sort((a, b) => a - b);
+        const allNumbers = Array.from(numbers);
+        const bonus = allNumbers.pop();
+        const main = allNumbers.sort((a, b) => a - b);
+        return { main, bonus };
     };
 
-    const renderSet = (numbers, index) => {
+    const createBall = (num, idx) => {
+        const ball = document.createElement('div');
+        ball.className = 'ball';
+        ball.style.background = numberColor(num);
+        ball.style.animationDelay = `${idx * 0.08}s`;
+        ball.textContent = num;
+        return ball;
+    };
+
+    const renderSet = (result, index) => {
+        const { main, bonus } = result;
         const card = document.createElement('article');
         card.className = 'card';
 
@@ -33,14 +46,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const ballRow = document.createElement('div');
         ballRow.className = 'ball-row';
 
-        numbers.forEach((num, idx) => {
-            const ball = document.createElement('div');
-            ball.className = 'ball';
-            ball.style.background = numberColor(num);
-            ball.style.animationDelay = `${idx * 0.08}s`;
-            ball.textContent = num;
-            ballRow.appendChild(ball);
+        main.forEach((num, idx) => {
+            ballRow.appendChild(createBall(num, idx));
         });
+
+        const plus = document.createElement('span');
+        plus.className = 'plus-sign';
+        plus.textContent = '+';
+        ballRow.appendChild(plus);
+
+        const bonusBall = createBall(bonus, 6);
+        bonusBall.classList.add('bonus-ball');
+        ballRow.appendChild(bonusBall);
 
         card.appendChild(title);
         card.appendChild(ballRow);
@@ -54,8 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
         results.innerHTML = '';
 
         for (let i = 0; i < count; i += 1) {
-            const numbers = pickNumbers();
-            results.appendChild(renderSet(numbers, i));
+            const result = pickNumbers();
+            results.appendChild(renderSet(result, i));
         }
     };
 
